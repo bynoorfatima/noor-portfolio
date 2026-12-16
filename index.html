@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The personal portfolio of Noor Fatima, Artificial Intelligence student at UET Lahore.">
+<meta name="theme-color" content="#f5f4f0">
+<title>Noor Fatima | Personal Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --background: #f5f4f0;
+  --white: #fff;
+  --ink: #202c35;
+  --muted: #69757b;
+  --accent: #718b9a;
+  --pale: #e9eeec;
+  --line: #e2e4df;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1120px, 88%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(245,244,240,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.hero {
+  min-height: 600px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 55px;
+  padding: 75px 0;
+}
+
+.eyebrow, .section-label {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.eyebrow {
+  margin-bottom: 22px;
+}
+
+h1, h2, .serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 78px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.hero-text {
+  max-width: 510px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--ink);
+  color: white;
+  border-radius: 3px;
+  font-size: 13px;
+  transition: .25s;
+}
+
+.button:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+.text-link {
+  display: inline-block;
+  margin-left: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.hero-image {
+  height: 430px;
+  border-radius: 190px 190px 8px 8px;
+  overflow: hidden;
+  background: var(--pale);
+}
+
+.hero-image img {
+  height: 100%;
+}
+
+.hero-caption {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+  text-align: right;
+}
+
+section {
+  padding: 90px 0;
+  scroll-margin-top: 78px;
+}
+
+.section-heading {
+  max-width: 680px;
+  margin-bottom: 42px;
+}
+
+.section-label {
+  margin-bottom: 13px;
+}
+
+h2 {
+  font-size: clamp(34px, 5vw, 46px);
+  line-height: 1.2;
+}
+
+.section-description {
+  color: var(--muted);
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+.about {
+  background: var(--white);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-image {
+  height: 400px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.about-image img {
+  height: 100%;
+}
+
+.about-copy p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 17px;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.story-card {
+  padding: 32px;
+  background: var(--pale);
+  border-radius: 6px;
+}
+
+.story-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.story-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.education {
+  background: var(--white);
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.info-card {
+  padding: 27px;
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.info-card small {
+  color: var(--accent);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.info-card h3 {
+  font-size: 17px;
+  margin: 12px 0 7px;
+}
+
+.info-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  padding: 27px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.skill-card h3 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.tags span {
+  background: var(--pale);
+  color: #4d626f;
+  padding: 7px 12px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.projects {
+  background: var(--white);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.project-card img {
+  height: 220px;
+}
+
+.project-info {
+  padding: 25px;
+}
+
+.status {
+  color: var(--accent);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.project-info h3 {
+  font-size: 19px;
+  margin: 10px 0;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-tech {
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.interests {
+  background: var(--pale);
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.interest-card {
+  background: var(--white);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.interest-card img {
+  height: 220px;
+}
+
+.interest-card h3 {
+  padding: 17px 19px;
+  font-size: 16px;
+}
+
+.contact {
+  text-align: center;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.contact .section-label {
+  color: #b3c6cf;
+}
+
+.contact .section-description {
+  color: #c5ced2;
+  max-width: 570px;
+  margin: 18px auto 25px;
+}
+
+.email-link {
+  display: inline-block;
+  color: #d6e2e8;
+  border-bottom: 1px solid #9eb2bc;
+  padding-bottom: 5px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: #18232c;
+  color: #c3ccd0;
+  padding: 25px 0;
+  font-size: 12px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.back-top {
+  color: #d6e2e8;
+}
+
+@media(max-width: 800px) {
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px 0;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 13px 18px;
+  }
+
+  .hero, .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 60px 0;
+    gap: 35px;
+  }
+
+  .hero-image {
+    height: 340px;
+  }
+
+  .about-image {
+    height: 310px;
+  }
+
+  .education-grid, .skills-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .interest-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 560px) {
+  section {
+    padding: 65px 0;
+  }
+
+  .story-grid, .education-grid, .skills-grid,
+  .project-grid, .interest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .text-link {
+    margin-left: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#home">Noor Fatima.</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#story">My Story</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<div class="container">
+  <div class="hero" id="home">
+    <div>
+      <p class="eyebrow">Welcome to my portfolio</p>
+      <h1>Curious mind.<br><span>Creative spirit.</span></h1>
+      <p class="hero-text">
+        Hello, I'm Noor Fatima — an undergraduate Artificial
+        Intelligence student at UET Lahore. I am exploring
+        technology, developing my programming skills and
+        finding inspiration in creativity.
+      </p>
+      <a href="#about" class="button">Explore My Portfolio</a>
+      <a href="#projects" class="text-link">View my work →</a>
+    </div>
+
+    <div>
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1100&q=85"
+          alt="Close-up of an electronic circuit board">
+      </div>
+      <p class="hero-caption">Technology · Exploration · Ideas</p>
+    </div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-image">
+      <img
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
+        alt="A computer workspace">
+    </div>
+
+    <div class="about-copy">
+      <p class="section-label">01 / Introduction</p>
+      <h2>A little about me</h2>
+      <p>
+        I am currently pursuing a Bachelor's degree in Artificial
+        Intelligence at the University of Engineering and Technology,
+        Lahore.
+      </p>
+      <p>
+        My interests lie in understanding how technology works,
+        learning programming concepts and exploring the possibilities
+        of computing. I enjoy approaching new subjects with curiosity
+        and improving my skills through practice.
+      </p>
+      <p>
+        Beyond academics, I enjoy painting, photography and video
+        editing. These creative interests give me another way to
+        explore ideas and express myself.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-label">02 / My Story</p>
+      <h2>Learning, creating and growing.</h2>
+      <p class="section-description">
+        My journey is still unfolding. Each semester, new concepts
+        and experiences are helping me discover more about my interests
+        and the field I have chosen.
+      </p>
+    </div>
+
+    <div class="story-grid">
+      <div class="story-card">
+        <h3>My Academic Journey</h3>
+        <p>
+          Choosing Artificial Intelligence introduced me to a world
+          of programming, logical thinking and problem-solving.
+          Through coursework and practical assignments, I am
+          gradually building my foundation in computing and
+          learning to apply concepts through projects.
+        </p>
+      </div>
+
+      <div class="story-card">
+        <h3>My Creative Side</h3>
+        <p>
+          Creativity has always been an important part of my
+          interests. Whether it is painting, capturing a photograph
+          or editing a video, I enjoy working with visual ideas
+          and exploring different ways to present them.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="education" id="education">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-label">03 / Education</p>
+      <h2>Academic background</h2>
+    </div>
+
+    <div class="education-grid">
+      <div class="info-card">
+        <small>Undergraduate · Current</small>
+        <h3>BS Artificial Intelligence</h3>
+        <p>University of Engineering and Technology, Lahore</p>
+      </div>
+
+      <div class="info-card">
+        <small>Intermediate</small>
+        <h3>Higher Secondary Education</h3>
+        <p>Academic result: 87%</p>
+      </div>
+
+      <div class="info-card">
+        <small>Matriculation</small>
+        <h3>Secondary Education</h3>
+        <p>Academic result: 93%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-label">04 / Skills</p>
+      <h2>Areas I work with</h2>
+      <p class="section-description">
+        A growing collection of technical knowledge and personal
+        abilities developed through coursework and practice.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Technical</h3>
+        <div class="tags">
+          <span>C++</span>
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>MS Office</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Creative</h3>
+        <div class="tags">
+          <span>Painting</span>
+          <span>Photography</span>
+          <span>Video Editing</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Personal</h3>
+        <div class="tags">
+          <span>Communication</span>
+          <span>Teamwork</span>
+          <span>Problem Solving</span>
+          <span>Creativity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-label">05 / Selected Work</p>
+      <h2>Academic projects</h2>
+      <p class="section-description">
+        A look at some of the practical work and projects
+        that are part of my learning experience.
+      </p>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card">
+        <img
+          src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85"
+          alt="Library bookshelves">
+
+        <div class="project-info">
+          <span class="status">Completed · Lab Task</span>
+          <h3>Library Portal</h3>
+          <p>
+            A basic library portal developed as a first-semester
+            web development practical task. The project involved
+            using HTML and CSS to create and style a web page.
+          </p>
+          <div class="project-tech">HTML · CSS</div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img
+          src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85"
+          alt="Business and financial documents">
+
+        <div class="project-info">
+          <span class="status">In Progress · Group Project</span>
+          <h3>Online Auction and Bidding System</h3>
+          <p>
+            An ongoing academic group project focused on an
+            auction and bidding system, using C++ and
+            object-oriented programming concepts.
+          </p>
+          <div class="project-tech">C++ · OOP</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="interests" id="interests">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-label">06 / Beyond Academics</p>
+      <h2>Things I enjoy</h2>
+      <p class="section-description">
+        Some creative interests that give me a break from
+        academics and let me explore a different side of myself.
+      </p>
+    </div>
+
+    <div class="interest-grid">
+      <div class="interest-card">
+        <img
+          src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=85"
+          alt="Art materials and painting">
+        <h3>Painting</h3>
+      </div>
+
+      <div class="interest-card">
+        <img
+          src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=85"
+          alt="Photography camera">
+        <h3>Photography</h3>
+      </div>
+
+      <div class="interest-card">
+        <img
+          src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=85"
+          alt="Video production equipment">
+        <h3>Video Editing</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-label">07 / Contact</p>
+    <h2>Let's connect.</h2>
+    <p class="section-description">
+      For academic communication, collaboration or inquiries,
+      feel free to get in touch through email.
+    </p>
+
+    <!-- Replace this email address in BOTH places with your actual email -->
+    <a class="email-link" href="mailto:your.email@example.com">
+      noorfatima18@gmail.com
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <span>© 2026 Noor Fatima. All Rights Reserved.</span>
+    <a href="#home" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
